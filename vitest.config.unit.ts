@@ -30,6 +30,14 @@ export default defineConfig({
       exclude: ["worker/**/*.test.ts", "worker/**/*.d.ts", "worker/index.ts"],
       reporter: ["text", "lcov", "html"],
       reportsDirectory: "./coverage-unit",
+      // Ratchet floor ~2 points below current global coverage
+      // (statements 69.5, branches 60.13, functions 73.14, lines 70.53).
+      thresholds: {
+        statements: 67,
+        branches: 58,
+        functions: 71,
+        lines: 68,
+      },
     },
   },
 });
