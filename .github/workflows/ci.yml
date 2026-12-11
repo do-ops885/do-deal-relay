@@ -86,6 +86,27 @@ jobs:
       - run: npm ci
       - run: npm run validate
 
+  harness:
+    name: Harness Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+      - run: npm ci
+      - name: Install do-harness (pinned)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/d-o-hub/do-harness/main/scripts/install.sh \
+            | sh -s -- --version v0.11.0
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Verify sensors
+        run: do-harness verify --format json --evidence .do-harness/evidence.json --strict
+
   # Stage 2: Tests (run after lint passes)
   test:
     name: Unit Tests

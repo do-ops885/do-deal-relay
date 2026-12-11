@@ -110,6 +110,7 @@ skill-name/
 | [`anti-ai-slop/`](anti-ai-slop/) | Audit UI, UX and copy for generic AI-generated patterns and fix them. |
 | [`codeberg-api/`](codeberg-api/) | Interact with Forgejo/Codeberg repositories through the REST API. |
 | [`github-readme/`](github-readme/) | Write human-focused GitHub README files. |
+| [`harness/`](harness/) | Run do-harness computational sensors and the sensor-fire self-correction protocol. |
 | [`jules-usage/`](jules-usage/) | Drive the Jules CLI: install, sessions, issue labeling and PR feedback. |
 | [`pre-commit/`](pre-commit/) | Manage multi-language pre-commit hooks for code quality. |
 | [`pr-resolver/`](pr-resolver/) | Automate the PR lifecycle: discover, fix CI, resolve conflicts, address reviews. |
