@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.23.0",
-    "@cloudflare/workers-types": "^5.20261127.1",
+    "@cloudflare/workers-types": "^5.20261202.1",
     "@playwright/test": "^1.64.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
@@ -57,10 +57,10 @@
     "js-yaml": "^5.5.1",
     "markdownlint-cli": "^0.50.1",
     "miniflare": "4.20260730.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vitest": "^4.1.12",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "esbuild": ">=0.28.1",
