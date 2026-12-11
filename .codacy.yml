@@ -23,3 +23,12 @@ exclude_paths:
   # lives in worker/lib/d1/migrations/schema-part-*.ts, which is exercised
   # by the unit, E2E, and smoke suites.
   - "migrations/**"
+  # Reviewed suppression (PR 1082): do-harness v0.11.0 scaffold, kept
+  # byte-identical to upstream (d-o-hub/do-harness) so `init` refreshes stay
+  # conflict-free. These are inert reference tools (context-sanitization is
+  # off unless DO_HARNESS_CONTEXT_SANITIZATION=enabled; the conformance and
+  # YAML generators are manual helpers), not product code; complexity
+  # findings there are upstream maintenance, not PR regressions.
+  - "scripts/check-client-conformance.py"
+  - "scripts/check-context-sanitization.py"
+  - ".agents/skills/skill-creator/scripts/generate_openai_yaml.py"
