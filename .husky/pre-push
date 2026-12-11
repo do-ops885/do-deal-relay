@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# do-harness verification gate (typecheck + lint) before push.
+# Sensors are declared in do-harness.toml; CI enforces the full set.
+set -e
+
+if command -v do-harness >/dev/null 2>&1; then
+  exec do-harness verify --set feedback --strict
+fi
+exec npx --yes do-harness@0.11.0 verify --set feedback --strict

@@ -71,3 +71,5 @@ opencode.json
 
 # Local KV seed backups (scripts/seed-kv.sh)
 seed-backup/
+.do-harness/
+.agents/events/

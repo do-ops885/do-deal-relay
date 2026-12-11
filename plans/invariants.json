@@ -1,0 +1,14 @@
+[
+  {
+    "invariant": "Computational sensors strictly supersede LLM self-assessment",
+    "rationale": "Automated exit codes are the only proof a subtask is complete",
+    "sensor": "do-harness verify",
+    "category": "verification"
+  },
+  {
+    "invariant": "If this repository adopts conventional commits, use lowercase subject lines",
+    "rationale": "The managed commit-msg hook delegates to the repository's own check-commitlint.sh; replace it to use a different convention",
+    "sensor": "scripts/check-commitlint.sh (managed commit-msg hook)",
+    "category": "workflow"
+  }
+]

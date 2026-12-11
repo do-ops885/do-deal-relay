@@ -52,6 +52,7 @@ Canonical skills reside in `.agents/skills/`. `.claude/`, `.gemini/`, `.qwen/` a
 | Task | Skill |
 | --- | --- |
 | PR, commit, hook, or CI work | `pr-resolver`, `pre-commit`, `validation-gates` |
+| Sensor failure / verification loop | `harness` (do-harness sensors + self-correction protocol) |
 | Planning, decomposition, GOAP | `task-decomposition`, `goap-agent`, `pev-loop` |
 | Parallel / delegated work | `parallel-execution`, `agent-coordination`, `multi-agent-orchestration` |
 | Worker / Cloudflare surface | `cloudflare`, `durable-objects`, `d1-ops`, `structured-logging` |
@@ -68,9 +69,9 @@ Canonical skills reside in `.agents/skills/`. `.claude/`, `.gemini/`, `.qwen/` a
 
 ## 7. Verification & Quality Gates
 
-Run before commit/push: `npm run lint && npm run test:unit && ./scripts/quality_gate.sh`.
+Run before commit/push: `npm run lint && npm run test:unit && ./scripts/quality_gate.sh` and `do-harness verify --set verification --changed --strict` (computational sensors; a fired sensor is fixed before handoff — see the `harness` skill).
 
-- Required CI checks: `CI Summary`, `Type Check`, `Format Check`, `Docs Validation`, `Validation Gates`, `Validate Skills`, `Unit Tests`, `E2E Tests`, `Smoke Tests`, `Security Scan`, `Build`, `Quality Gate`, `CodeQL`, `Codacy Static Code Analysis`, `Workers Builds`.
+- Required CI checks: `CI Summary`, `Type Check`, `Format Check`, `Docs Validation`, `Validation Gates`, `Validate Skills`, `Unit Tests`, `E2E Tests`, `Smoke Tests`, `Security Scan`, `Build`, `Quality Gate`, `CodeQL`, `Codacy Static Code Analysis`, `Workers Builds`, `Harness Verify`.
 - All checks must pass (`SUCCESS`). Resolve all review comments before merging. Never use `--admin` bypass.
 
 ## 8. Workflow Commands
@@ -79,6 +80,7 @@ Run before commit/push: `npm run lint && npm run test:unit && ./scripts/quality_
 - Quality & Verification: `./scripts/quality_gate.sh` | `./scripts/pev-gates.sh` | `./scripts/skill-eval-check.sh`
 - Local CI rehearsal: `./scripts/run_act_local.sh`
 - Tests & Lint: `npm run lint` | `npm run fmt:fix` | `npm run test:unit` | `npm run test:integration`
+- Harness (pinned v0.11.0): `do-harness doctor` | `do-harness verify --set verification --changed --strict` | `do-harness skills suggest --query "<task>" --limit 5`. Husky `pre-push` runs the `feedback` set; CI job `Harness Verify` runs the full suite.
 
 ## 9. Commit & PR Conventions
 
