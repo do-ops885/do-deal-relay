@@ -15,11 +15,6 @@ import { jsonResponse } from "../utils";
 
 const ALLOWED_API_KEY_ROLES = ["admin", "user", "readonly"] as const;
 
-type AllowedApiKeyRole = (typeof ALLOWED_API_KEY_ROLES)[number];
-
-const isAllowedApiKeyRole = (role: string): role is AllowedApiKeyRole =>
-  (ALLOWED_API_KEY_ROLES as readonly string[]).includes(role);
-
 /**
  * Handle POST /api/admin/keys to generate and store a new API key with role authorization
  *
@@ -44,7 +39,7 @@ export async function handleCreateApiKey(
       );
     }
 
-    if (!isAllowedApiKeyRole(body.role)) {
+    if (!ALLOWED_API_KEY_ROLES.includes(body.role)) {
       return jsonResponse(
         { error: "Invalid role. Allowed roles: admin, user, readonly" },
         400,
